@@ -1,0 +1,67 @@
+{% extends 'pets/base.html' %}
+{% load static %}
+{% block title %}PetStay — передержка питомцев{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <p class="eyebrow">Сервис бронирования передержки</p>
+            <h1>Найдите надежную передержку для вашего питомца</h1>
+            <p class="hero-description">Выбирайте исполнителя по описанию, фото, стоимости и доступным датам. Бронирование выполняется прямо на сайте.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#sitters">Найти передержку</a>
+                {% if user.is_authenticated and user.pet_profile.role == 'sitter' %}
+                    <a class="btn btn-secondary" href="{% url 'sitter_profile_edit' %}">Редактировать анкету</a>
+                {% else %}
+                    <a class="btn btn-secondary" href="{% url 'register' %}">Стать исполнителем</a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="hero-card">
+            <img src="{% static 'pets/img/hero-pets.svg' %}" alt="Кошка и собака">
+        </div>
+    </div>
+</section>
+
+<section class="container section" id="sitters">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Анкеты исполнителей</p>
+            <h2>Доступные передержки</h2>
+        </div>
+        <p class="muted">Откройте анкету, чтобы увидеть личный календарь исполнителя и забронировать дату.</p>
+    </div>
+
+    {% if sitters %}
+        <div class="cards-grid">
+            {% for sitter in sitters %}
+                <article class="sitter-card">
+                    <a class="sitter-image" href="{% url 'sitter_detail' sitter.id %}">
+                        {% if sitter.main_photo %}
+                            <img src="{{ sitter.main_photo.url }}" alt="{{ sitter.title }}">
+                        {% else %}
+                            <img src="{% static 'pets/img/placeholder-sitter.svg' %}" alt="{{ sitter.title }}">
+                        {% endif %}
+                    </a>
+                    <div class="sitter-card-body">
+                        <h3><a href="{% url 'sitter_detail' sitter.id %}">{{ sitter.title }}</a></h3>
+                        <p class="muted">{{ sitter.user.pet_profile.city|default:'Город не указан' }}{% if sitter.address %}, {{ sitter.address }}{% endif %}</p>
+                        <div class="meta-row">
+                            <span>★ {{ sitter.rating }}</span>
+                            <span>{{ sitter.price_per_day }} ₽ / день</span>
+                        </div>
+                        <p class="small">Берёт: {{ sitter.pet_types_text }}</p>
+                        <a class="btn btn-small" href="{% url 'sitter_detail' sitter.id %}">Открыть анкету</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>Пока нет опубликованных анкет</h3>
+            <p>Зарегистрируйтесь как исполнитель, заполните анкету, загрузите фото и отметьте доступные даты в календаре.</p>
+            <a class="btn btn-primary" href="{% url 'register' %}">Создать анкету</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

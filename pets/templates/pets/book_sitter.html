@@ -1,0 +1,23 @@
+{% extends 'pets/base.html' %}
+{% block title %}Бронирование — PetStay{% endblock %}
+{% block content %}
+<section class="container section narrow">
+    <div class="panel">
+        <p class="eyebrow">Бронирование даты</p>
+        <h1>{{ sitter.title }}</h1>
+        <p class="muted">Дата передержки: <strong>{{ booking_date|date:'d.m.Y' }}</strong></p>
+        <form method="post" class="form-stack">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <label class="field">
+                    <span>{{ field.label }}</span>
+                    {{ field }}
+                    {% if field.errors %}<span class="error">{{ field.errors|striptags }}</span>{% endif %}
+                </label>
+            {% endfor %}
+            <button class="btn btn-primary" type="submit">Забронировать дату</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

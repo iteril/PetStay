@@ -1,0 +1,66 @@
+{% extends 'pets/base.html' %}
+{% block title %}Личный кабинет — PetStay{% endblock %}
+{% block content %}
+<section class="container section">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Личный кабинет</p>
+            <h1>{{ user.username }}</h1>
+        </div>
+        <a class="btn btn-secondary" href="{% url 'profile_edit' %}">Редактировать профиль</a>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="panel">
+            <h2>Профиль</h2>
+            <p><strong>Роль:</strong> {{ profile.get_role_display }}</p>
+            <p><strong>Город:</strong> {{ profile.city|default:'не указан' }}</p>
+            <p><strong>Телефон:</strong> {{ profile.phone|default:'не указан' }}</p>
+            {% if profile.role == 'sitter' %}
+                <div class="actions-column">
+                    <a class="btn btn-primary" href="{% url 'sitter_profile_edit' %}">Моя анкета исполнителя</a>
+                    <a class="btn btn-secondary" href="{% url 'manage_availability' %}">Календарь доступности</a>
+                </div>
+            {% endif %}
+            {% if user.is_staff %}
+                <div class="notice-box">Администратор видит ссылки на админку и DRF API. Обычные пользователи эти разделы не получают.</div>
+            {% endif %}
+        </div>
+
+        <div class="panel">
+            <h2>Последние бронирования</h2>
+            {% if owner_bookings %}
+                <ul class="clean-list">
+                    {% for booking in owner_bookings %}
+                        <li>
+                            <strong>{{ booking.pet_name }}</strong> — {{ booking.date|date:'d.m.Y' }}<br>
+                            <span class="muted">{{ booking.sitter.sitter_profile.title }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="muted">У вас пока нет бронирований.</p>
+            {% endif %}
+            <a class="btn btn-small" href="{% url 'my_bookings' %}">Все бронирования</a>
+        </div>
+
+        {% if profile.role == 'sitter' %}
+            <div class="panel">
+                <h2>Заявки к вам</h2>
+                {% if sitter_bookings %}
+                    <ul class="clean-list">
+                        {% for booking in sitter_bookings %}
+                            <li>
+                                <strong>{{ booking.pet_name }}</strong> — {{ booking.date|date:'d.m.Y' }}<br>
+                                <span class="muted">Владелец: {{ booking.owner.username }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="muted">Пока нет заявок от владельцев.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

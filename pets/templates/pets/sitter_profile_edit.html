@@ -1,0 +1,58 @@
+{% extends 'pets/base.html' %}
+{% block title %}Моя анкета исполнителя — PetStay{% endblock %}
+{% block content %}
+<section class="container section">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Исполнитель</p>
+            <h1>Моя анкета передержки</h1>
+        </div>
+        <a class="btn btn-secondary" href="{% url 'manage_availability' %}">Календарь доступности</a>
+    </div>
+
+    <div class="two-column">
+        <form method="post" enctype="multipart/form-data" class="form-stack panel">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <label class="field checkbox-aware">
+                    <span>{{ field.label }}</span>
+                    {{ field }}
+                    {% if field.errors %}<span class="error">{{ field.errors|striptags }}</span>{% endif %}
+                </label>
+            {% endfor %}
+            <button class="btn btn-primary" type="submit">Сохранить анкету</button>
+        </form>
+
+        <aside class="panel">
+            <h2>Фотографии</h2>
+            <p class="muted">Загрузите реальные фото условий передержки. Главная фотография задаётся в форме анкеты слева.</p>
+            <form method="post" enctype="multipart/form-data" action="{% url 'upload_sitter_photo' %}" class="form-stack compact">
+                {% csrf_token %}
+                {% for field in photo_form %}
+                    <label class="field">
+                        <span>{{ field.label }}</span>
+                        {{ field }}
+                    </label>
+                {% endfor %}
+                <button class="btn btn-secondary" type="submit">Добавить фото</button>
+            </form>
+
+            <div class="gallery-edit">
+                {% for photo in sitter.photos.all %}
+                    <div class="gallery-item">
+                        <img src="{{ photo.image.url }}" alt="{{ photo.caption }}">
+                        <p>{{ photo.caption|default:'Без подписи' }}</p>
+                        <form method="post" action="{% url 'delete_sitter_photo' photo.id %}">
+                            {% csrf_token %}
+                            <button class="link-danger" type="submit">Удалить</button>
+                        </form>
+                    </div>
+                {% empty %}
+                    <p class="muted">Дополнительные фотографии пока не загружены.</p>
+                {% endfor %}
+            </div>
+        </aside>
+    </div>
+</section>
+{% endblock %}

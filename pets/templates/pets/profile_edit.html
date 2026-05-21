@@ -1,0 +1,19 @@
+{% extends 'pets/base.html' %}
+{% block title %}Редактирование профиля — PetStay{% endblock %}
+{% block content %}
+<section class="container section narrow">
+    <h1>Редактирование профиля</h1>
+    <form method="post" enctype="multipart/form-data" class="form-stack panel">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+            <label class="field">
+                <span>{{ field.label }}</span>
+                {{ field }}
+                {% if field.errors %}<span class="error">{{ field.errors|striptags }}</span>{% endif %}
+            </label>
+        {% endfor %}
+        <button class="btn btn-primary" type="submit">Сохранить</button>
+    </form>
+</section>
+{% endblock %}

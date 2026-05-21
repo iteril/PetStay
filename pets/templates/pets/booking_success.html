@@ -1,0 +1,16 @@
+{% extends 'pets/base.html' %}
+{% block title %}Бронь создана — PetStay{% endblock %}
+{% block content %}
+<section class="container section narrow">
+    <div class="success-card">
+        <div class="success-icon">✓</div>
+        <h1>Бронирование успешно создано</h1>
+        <p>Дата <strong>{{ booking.date|date:'d.m.Y' }}</strong> забронирована у исполнителя <strong>{{ booking.sitter.sitter_profile.title }}</strong>.</p>
+        <p class="muted">Исполнитель увидит вашу заявку в личном кабинете. В учебной версии уведомление показано на сайте и сохранено в разделе «Мои бронирования».</p>
+        <div class="button-row center">
+            <a class="btn btn-primary" href="{% url 'my_bookings' %}">Перейти к моим бронированиям</a>
+            <a class="btn btn-secondary" href="{% url 'home' %}">На главную</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

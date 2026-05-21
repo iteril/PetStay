@@ -1,0 +1,23 @@
+{% extends 'pets/base.html' %}
+{% block title %}Регистрация — PetStay{% endblock %}
+{% block content %}
+<section class="container auth-layout">
+    <div class="auth-card wide">
+        <h1>Регистрация</h1>
+        <p class="muted">Выберите роль: владелец питомца сможет бронировать даты, исполнитель сможет создать анкету и календарь доступности.</p>
+        <form method="post" class="form-stack">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <label class="field">
+                    <span>{{ field.label }}</span>
+                    {{ field }}
+                    {% if field.errors %}<span class="error">{{ field.errors|striptags }}</span>{% endif %}
+                </label>
+            {% endfor %}
+            <button class="btn btn-primary" type="submit">Зарегистрироваться</button>
+        </form>
+        <p class="small center">Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+    </div>
+</section>
+{% endblock %}

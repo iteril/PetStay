@@ -1,0 +1,58 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}PetStay{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'pets/css/styles.css' %}">
+</head>
+<body>
+<header class="topbar">
+    <div class="container topbar-inner">
+        <a class="brand" href="{% url 'home' %}">PetStay</a>
+        <nav class="nav">
+            <a href="{% url 'home' %}">Главная</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'my_bookings' %}">Мои бронирования</a>
+                <a href="{% url 'dashboard' %}">Личный кабинет</a>
+                {% if user.pet_profile.role == 'sitter' %}
+                    <a href="{% url 'sitter_profile_edit' %}">Моя анкета</a>
+                    <a href="{% url 'manage_availability' %}">Календарь</a>
+                {% endif %}
+                {% if user.is_staff %}
+                    <a href="/admin/">Админка</a>
+                    <a href="/api/">DRF API</a>
+                {% endif %}
+                <form class="logout-form" method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Выйти</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Вход</a>
+                <a href="{% url 'register' %}">Регистрация</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+{% if messages %}
+<section class="container message-wrap">
+    {% for message in messages %}
+        <div class="message message-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+</section>
+{% endif %}
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <span>PetStay — учебный сервис подбора и бронирования передержки домашних животных</span>
+        <span>Web + Django + DRF</span>
+    </div>
+</footer>
+</body>
+</html>

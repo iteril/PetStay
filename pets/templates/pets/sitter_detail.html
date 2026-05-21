@@ -1,0 +1,85 @@
+{% extends 'pets/base.html' %}
+{% load static %}
+{% block title %}{{ sitter.title }} — PetStay{% endblock %}
+{% block content %}
+<section class="container section">
+    <div class="profile-layout">
+        <article class="panel profile-main">
+            <div class="profile-photo">
+                {% if sitter.main_photo %}
+                    <img src="{{ sitter.main_photo.url }}" alt="{{ sitter.title }}">
+                {% else %}
+                    <img src="{% static 'pets/img/placeholder-sitter.svg' %}" alt="{{ sitter.title }}">
+                {% endif %}
+            </div>
+            <div class="profile-body">
+                <p class="eyebrow">Анкета исполнителя</p>
+                <h1>{{ sitter.title }}</h1>
+                <p class="muted">{{ sitter.user.pet_profile.city|default:'Город не указан' }}{% if sitter.address %}, {{ sitter.address }}{% endif %}</p>
+                <div class="meta-row large">
+                    <span>★ {{ sitter.rating }}</span>
+                    <span>{{ sitter.price_per_day }} ₽ / день</span>
+                    <span>Опыт {{ sitter.experience_years }} г.</span>
+                </div>
+                <p>{{ sitter.description }}</p>
+                <div class="chips">
+                    {% if sitter.accepts_dogs %}<span>Собаки</span>{% endif %}
+                    {% if sitter.accepts_cats %}<span>Кошки</span>{% endif %}
+                    {% if sitter.accepts_small_animals %}<span>Мелкие животные</span>{% endif %}
+                    <span>До {{ sitter.max_pets }} питомцев</span>
+                </div>
+            </div>
+        </article>
+
+        <aside class="panel booking-panel">
+            <div class="calendar-nav">
+                <a href="?year={{ calendar.prev_year }}&month={{ calendar.prev_month }}">‹</a>
+                <h2>{{ calendar.month_label }}</h2>
+                <a href="?year={{ calendar.next_year }}&month={{ calendar.next_month }}">›</a>
+            </div>
+            <p class="muted">Выберите зелёную дату, чтобы оставить бронь. Красные даты уже заняты.</p>
+            <div class="calendar-grid">
+                {% for day_name in calendar.weekdays %}
+                    <div class="calendar-weekday">{{ day_name }}</div>
+                {% endfor %}
+                {% for week in calendar.weeks %}
+                    {% for day in week %}
+                        {% if day %}
+                            {% if day.is_available %}
+                                <a class="calendar-day available clickable" href="{% url 'book_sitter' sitter.id day.date|date:'Y-m-d' %}">
+                                    <span>{{ day.number }}</span><small>выбрать</small>
+                                </a>
+                            {% else %}
+                                <div class="calendar-day {% if day.is_booked %}booked{% elif day.is_past %}past{% endif %}">
+                                    <span>{{ day.number }}</span>
+                                    {% if day.is_booked %}<small>бронь</small>{% endif %}
+                                </div>
+                            {% endif %}
+                        {% else %}
+                            <div class="calendar-day empty"></div>
+                        {% endif %}
+                    {% endfor %}
+                {% endfor %}
+            </div>
+            <div class="legend">
+                <span><i class="dot available-dot"></i> Можно бронировать</span>
+                <span><i class="dot booked-dot"></i> Занято</span>
+            </div>
+        </aside>
+    </div>
+
+    <section class="gallery-view">
+        <h2>Фотографии исполнителя</h2>
+        <div class="gallery-grid">
+            {% for photo in sitter.photos.all %}
+                <figure>
+                    <img src="{{ photo.image.url }}" alt="{{ photo.caption }}">
+                    {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+                </figure>
+            {% empty %}
+                <p class="muted">Исполнитель пока не загрузил дополнительные фотографии.</p>
+            {% endfor %}
+        </div>
+    </section>
+</section>
+{% endblock %}

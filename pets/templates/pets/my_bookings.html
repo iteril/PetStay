@@ -1,0 +1,55 @@
+{% extends 'pets/base.html' %}
+{% block title %}Мои бронирования — PetStay{% endblock %}
+{% block content %}
+<section class="container section">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Бронирования</p>
+            <h1>Мои бронирования</h1>
+        </div>
+        <a class="btn btn-secondary" href="{% url 'home' %}">Найти передержку</a>
+    </div>
+
+    <div class="panel">
+        <h2>Мои заявки как владельца</h2>
+        {% if owner_bookings %}
+            <div class="booking-list">
+                {% for booking in owner_bookings %}
+                    <article class="booking-card">
+                        <div>
+                            <h3>{{ booking.pet_name }} — {{ booking.date|date:'d.m.Y' }}</h3>
+                            <p class="muted">Исполнитель: {{ booking.sitter.sitter_profile.title }}</p>
+                            <p>{{ booking.get_status_display }}</p>
+                        </div>
+                        <a class="btn btn-small" href="{% url 'sitter_detail' booking.sitter.sitter_profile.id %}">Анкета</a>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="muted">Вы ещё ничего не бронировали.</p>
+        {% endif %}
+    </div>
+
+    {% if profile.role == 'sitter' %}
+        <div class="panel top-gap">
+            <h2>Брони у моей передержки</h2>
+            {% if sitter_bookings %}
+                <div class="booking-list">
+                    {% for booking in sitter_bookings %}
+                        <article class="booking-card">
+                            <div>
+                                <h3>{{ booking.pet_name }} — {{ booking.date|date:'d.m.Y' }}</h3>
+                                <p class="muted">Владелец: {{ booking.owner.username }}{% if booking.contact_phone %}, {{ booking.contact_phone }}{% endif %}</p>
+                                <p>{{ booking.comment|default:'Комментарий не указан' }}</p>
+                            </div>
+                            <span class="status-pill">{{ booking.get_status_display }}</span>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="muted">На вашу анкету пока нет броней.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

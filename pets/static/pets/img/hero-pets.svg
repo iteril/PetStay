@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="PetStay pets illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4df"/><stop offset="1" stop-color="#eaf8ef"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-opacity=".16"/></filter>
+  </defs>
+  <rect width="900" height="520" fill="url(#bg)"/>
+  <circle cx="725" cy="115" r="82" fill="#d5efdc"/>
+  <circle cx="130" cy="395" r="110" fill="#ffdfb0"/>
+  <g filter="url(#shadow)">
+    <rect x="150" y="145" width="590" height="255" rx="42" fill="#fff"/>
+    <g transform="translate(258 118)">
+      <ellipse cx="155" cy="256" rx="135" ry="42" fill="#eadfce" opacity=".7"/>
+      <path d="M92 90c-48 35-64 102-45 163 20 65 79 96 139 85 67-12 111-67 106-135-5-73-55-132-122-136-31-2-55 7-78 23z" fill="#d59b61"/>
+      <path d="M104 89c-37-41-81-34-97-2-14 28 10 76 62 84z" fill="#bd7b3f"/>
+      <path d="M208 78c29-50 79-56 101-28 20 26 4 79-47 99z" fill="#bd7b3f"/>
+      <circle cx="128" cy="176" r="11" fill="#2c241f"/>
+      <circle cx="218" cy="166" r="11" fill="#2c241f"/>
+      <ellipse cx="175" cy="204" rx="22" ry="17" fill="#2c241f"/>
+      <path d="M154 229c17 21 45 20 61-2" fill="none" stroke="#2c241f" stroke-width="8" stroke-linecap="round"/>
+      <path d="M67 270c-22 42 8 76 44 64" fill="none" stroke="#d59b61" stroke-width="26" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(515 210)">
+      <ellipse cx="105" cy="164" rx="92" ry="28" fill="#eadfce" opacity=".8"/>
+      <path d="M35 104c2-58 45-95 101-86 51 8 84 52 79 106-6 61-50 93-101 91-53-2-81-42-79-111z" fill="#9b9b91"/>
+      <path d="M54 57L33 12l55 22zM165 42l50-28-18 58z" fill="#8a8a7f"/>
+      <circle cx="88" cy="92" r="8" fill="#2c241f"/>
+      <circle cx="153" cy="88" r="8" fill="#2c241f"/>
+      <path d="M113 117h24l-13 13z" fill="#2c241f"/>
+      <path d="M35 143c-46-11-51-57-12-77" fill="none" stroke="#8a8a7f" stroke-width="18" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

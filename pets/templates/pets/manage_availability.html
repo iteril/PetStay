@@ -1,0 +1,69 @@
+{% extends 'pets/base.html' %}
+{% block title %}Календарь доступности — PetStay{% endblock %}
+{% block content %}
+<section class="container section">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Календарь исполнителя</p>
+            <h1>Даты, когда вы можете взять питомца</h1>
+        </div>
+        <a class="btn btn-secondary" href="{% url 'sitter_profile_edit' %}">Назад к анкете</a>
+    </div>
+
+    <div class="two-column reverse-mobile">
+        <div class="panel">
+            <h2>{{ calendar.month_label }}</h2>
+            <div class="calendar-grid small-calendar">
+                {% for day_name in calendar.weekdays %}
+                    <div class="calendar-weekday">{{ day_name }}</div>
+                {% endfor %}
+                {% for week in calendar.weeks %}
+                    {% for day in week %}
+                        {% if day %}
+                            <div class="calendar-day {% if day.is_available %}available{% elif day.is_booked %}booked{% elif day.is_past %}past{% endif %}">
+                                <span>{{ day.number }}</span>
+                                {% if day.is_available %}<small>доступно</small>{% endif %}
+                                {% if day.is_booked %}<small>бронь</small>{% endif %}
+                            </div>
+                        {% else %}
+                            <div class="calendar-day empty"></div>
+                        {% endif %}
+                    {% endfor %}
+                {% endfor %}
+            </div>
+            <div class="legend">
+                <span><i class="dot available-dot"></i> Доступно</span>
+                <span><i class="dot booked-dot"></i> Забронировано</span>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Добавить или удалить дату</h2>
+            <form method="post" class="form-stack compact">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                {% for field in form %}
+                    <label class="field">
+                        <span>{{ field.label }}</span>
+                        {{ field }}
+                        {% if field.errors %}<span class="error">{{ field.errors|striptags }}</span>{% endif %}
+                    </label>
+                {% endfor %}
+                <div class="button-row">
+                    <button class="btn btn-primary" type="submit" name="action" value="add">Сделать доступной</button>
+                    <button class="btn btn-secondary" type="submit" name="action" value="remove">Удалить дату</button>
+                </div>
+            </form>
+
+            <h3>Ближайшие доступные даты</h3>
+            <ul class="date-list">
+                {% for item in availability %}
+                    <li>{{ item.date|date:'d.m.Y' }} {% if item.note %}<span>{{ item.note }}</span>{% endif %}</li>
+                {% empty %}
+                    <li class="muted">Даты ещё не добавлены.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}
